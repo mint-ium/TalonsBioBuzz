@@ -2,36 +2,77 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 
+import org.firstinspires.ftc.teamcode.basecode.adaptiveCurve;
 import org.firstinspires.ftc.teamcode.basecode.limelightAim;
 import org.firstinspires.ftc.teamcode.basecode.mecanumDrive;
 
 @TeleOp
 public class firstTele extends OpMode {
+
+    DcMotorEx intake;
     mecanumDrive drive = new mecanumDrive();
     limelightAim aim = new limelightAim();
+    adaptiveCurve curve = new adaptiveCurve();
 
+    double forward, strafe, turn, rotate;
+
+    @Override
     public void init(){
+        intake = hardwareMap.get(DcMotorEx.class, "intake");
+        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        intake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
         aim.init(hardwareMap);
+
+        curve.init(hardwareMap);
+        curve.changeMode(false);
+
         drive.init(hardwareMap);
     }
 
+    @Override
     public void loop(){
 
-        double forward = -gamepad1.left_stick_y;
-        double strafe = gamepad1.left_stick_x;
-        double turn = gamepad1.right_stick_x;
+        forward = -gamepad1.left_stick_y;
+        strafe = gamepad1.left_stick_x;
+        turn = gamepad1.right_stick_x;
 
         drive.drive(forward,strafe,turn);
 
+        //AUTOAIM
         if(gamepad1.left_trigger > 0.05){
-            double rotate = aim.getAimPower();
+            rotate = aim.getAimPower();
             drive.drive(forward,strafe,rotate);
-            
         }
 
+        //SHOOTER CODE
         if(gamepad2.right_trigger > 0.05){
 
         }
+
+        //POLLEN MODE
+        if(gamepad1.dpadLeftWasPressed()){
+            curve.changeMode(true);
+        }
+
+        //NECTAR MODE
+        if(gamepad1.dpadRightWasPressed()){
+            curve.changeMode(false);
+        }
+
+        //INTAKE CODE
+        if(gamepad1.right_bumper){
+            //INTAKE
+            intake.setPower(100);
+        }else if(gamepad1.left_bumper){
+            //REVERSE INTAKE
+            intake.setPower(-100);
+        }else{
+            intake.setPower(0);
+        }
+
     }
 }

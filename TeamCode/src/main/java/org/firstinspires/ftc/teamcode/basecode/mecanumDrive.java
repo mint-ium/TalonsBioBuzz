@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class mecanumDrive {
     DcMotorEx frontL, frontR, backL, backR;
+
     public void init(HardwareMap hardwareMap){
         frontL = hardwareMap.get(DcMotorEx.class,"frontL");
         frontL.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
