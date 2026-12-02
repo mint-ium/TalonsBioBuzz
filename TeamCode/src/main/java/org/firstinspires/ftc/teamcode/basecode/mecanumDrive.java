@@ -5,11 +5,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class mecanumDrive {
-
-    DcMotorEx frontL;
-    DcMotorEx frontR;
-    DcMotorEx backL;
-    DcMotorEx backR;
+    DcMotorEx frontL, frontR, backL, backR;
     public void init(HardwareMap hardwareMap){
         frontL = hardwareMap.get(DcMotorEx.class,"frontL");
         frontL.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -29,10 +25,13 @@ public class mecanumDrive {
     }
 
     public void drive(double forward, double strafe, double rotate){
-        double fr = (forward - strafe - rotate);
-        double br = (forward + strafe - rotate);
-        double fl = -(forward + strafe + rotate);
-        double bl = -(forward - strafe + rotate);
+        double denominator = Math.max(Math.abs(forward) + Math.abs(strafe) + Math.abs(rotate), 1);
+
+        double fr = ((forward - strafe - rotate) / denominator);
+        double br = ((forward + strafe - rotate) / denominator);
+        double fl = ((forward - strafe - rotate) / denominator);
+        double bl = ((forward + strafe - rotate) / denominator);
+
         frontL.setPower(fl);
         frontR.setPower(fr);
         backL.setPower(bl);
