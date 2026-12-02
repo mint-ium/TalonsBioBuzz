@@ -54,12 +54,12 @@ public class firstTele extends OpMode {
         }
 
         //POLLEN MODE
-        if(gamepad1.dpadLeftWasPressed()){
+        if(gamepad2.dpadLeftWasPressed()){
             curve.changeMode(true);
         }
 
         //NECTAR MODE
-        if(gamepad1.dpadRightWasPressed()){
+        if(gamepad2.dpadRightWasPressed()){
             curve.changeMode(false);
         }
 
