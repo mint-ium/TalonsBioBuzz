@@ -31,7 +31,7 @@ public class servoCalibrate extends OpMode {
         }else if(gamepad1.dpad_down){
             currentPos=0;
         } else if (gamepad1.dpadUpWasPressed()) {
-            currentPos+=.001;
+            currentPos+=.01;
         }
 
     }
