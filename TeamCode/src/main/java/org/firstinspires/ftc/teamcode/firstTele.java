@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import org.firstinspires.ftc.teamcode.basecode.adaptiveCurve;
 import org.firstinspires.ftc.teamcode.basecode.limelightAim;
 import org.firstinspires.ftc.teamcode.basecode.mecanumDrive;
+import org.firstinspires.ftc.teamcode.basecode.shooterDrive;
 
 @TeleOp
 public class firstTele extends OpMode {
@@ -16,6 +17,7 @@ public class firstTele extends OpMode {
     mecanumDrive drive = new mecanumDrive();
     limelightAim aim = new limelightAim();
     adaptiveCurve curve = new adaptiveCurve();
+    shooterDrive shoot = new shooterDrive();
 
     double forward, strafe, turn, rotate;
 
@@ -31,6 +33,8 @@ public class firstTele extends OpMode {
         //curve.changeMode(false);
 
         drive.init(hardwareMap);
+
+        shoot.init(hardwareMap);
     }
 
     @Override
@@ -75,5 +79,6 @@ public class firstTele extends OpMode {
             intake.setPower(0);
         }
 
+        shoot.driveShooter(gamepad2.left_trigger, gamepad1.right_trigger, gamepad1.dpad_up, gamepad1.dpad_down);
     }
 }

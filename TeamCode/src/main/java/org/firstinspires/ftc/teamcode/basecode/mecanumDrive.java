@@ -29,8 +29,7 @@ public class mecanumDrive {
     }
 
     public void drive(double forward, double strafe, double rotate){
-        //double denominator = Math.max(Math.abs(forward) + Math.abs(strafe) + Math.abs(rotate), 1);
-        double denominator = 1;
+        double denominator = Math.max(Math.abs(forward) + Math.abs(strafe) + Math.abs(rotate), 1);
 
         double fl = ((forward + strafe + rotate) / denominator);
         double fr = ((forward - strafe - rotate) / denominator);
