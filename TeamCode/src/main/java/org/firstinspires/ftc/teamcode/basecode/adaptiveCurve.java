@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class adaptiveCurve {
+
     Servo curve;
     public void init(HardwareMap hardwareMap){
         curve = hardwareMap.get(Servo.class,"curve");

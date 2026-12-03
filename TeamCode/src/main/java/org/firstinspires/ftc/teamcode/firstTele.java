@@ -27,14 +27,15 @@ public class firstTele extends OpMode {
 
         aim.init(hardwareMap);
 
-        curve.init(hardwareMap);
-        curve.changeMode(false);
+        //curve.init(hardwareMap);
+        //curve.changeMode(false);
 
         drive.init(hardwareMap);
     }
 
     @Override
     public void loop(){
+        telemetry.addData("Target",aim.targetLock());
 
         forward = -gamepad1.left_stick_y;
         strafe = gamepad1.left_stick_x;
@@ -66,10 +67,10 @@ public class firstTele extends OpMode {
         //INTAKE CODE
         if(gamepad1.right_bumper){
             //INTAKE
-            intake.setPower(100);
+            intake.setPower(-100);
         }else if(gamepad1.left_bumper){
             //REVERSE INTAKE
-            intake.setPower(-100);
+            intake.setPower(100);
         }else{
             intake.setPower(0);
         }

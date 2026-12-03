@@ -23,15 +23,19 @@ public class mecanumDrive {
         backR = hardwareMap.get(DcMotorEx.class,"backR");
         backR.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         backR.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        frontL.setDirection(DcMotor.Direction.REVERSE);
+        backL.setDirection(DcMotor.Direction.REVERSE);
     }
 
     public void drive(double forward, double strafe, double rotate){
-        double denominator = Math.max(Math.abs(forward) + Math.abs(strafe) + Math.abs(rotate), 1);
+        //double denominator = Math.max(Math.abs(forward) + Math.abs(strafe) + Math.abs(rotate), 1);
+        double denominator = 1;
 
+        double fl = ((forward + strafe + rotate) / denominator);
         double fr = ((forward - strafe - rotate) / denominator);
+        double bl = ((forward - strafe + rotate) / denominator);
         double br = ((forward + strafe - rotate) / denominator);
-        double fl = ((forward - strafe - rotate) / denominator);
-        double bl = ((forward + strafe - rotate) / denominator);
 
         frontL.setPower(fl);
         frontR.setPower(fr);

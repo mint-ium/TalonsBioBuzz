@@ -1,15 +1,18 @@
 package org.firstinspires.ftc.teamcode.experimental;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-public class limelightAimBuiltInPID {
-    private static final double KP = 0.02; // NEEDS TO BE TUNED
-    private static final double KI = 0.0; // NEEDS TO BE TUNED
-    private static final double KD = 0.002; // NEEDS TO BE TUNED
-    private static final double max_turn = 0.5;
+
+@Config
+public class limelightAimSimplePID {
+    public static final double KP = 0.02; // NEEDS TO BE TUNED
+    public static final double KI = 0.0; // NEEDS TO BE TUNED
+    public static final double KD = 0.002; // NEEDS TO BE TUNED
+    public static final double max_turn = 0.5;
 
     private Limelight3A limelight;
     private final ElapsedTime timer = new ElapsedTime();

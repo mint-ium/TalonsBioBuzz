@@ -1,15 +1,17 @@
 package org.firstinspires.ftc.teamcode.basecode;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+@Config
 public class limelightAim {
-    private static final double KP = 0.02; // NEEDS TO BE TUNED
-    private static final double KI = 0.0; // NEEDS TO BE TUNED
-    private static final double KD = 0.002; // NEEDS TO BE TUNED
-    private static final double max_turn = 0.5;
+    public static double KP = 0.15; // TUNED AS OF 12/2/2026
+    public static double KI = 0.0; // TUNED AS OF 12/2/2026
+    public static double KD = 0.01; // TUNED AS OF 12/2/2026
+    public static final double max_turn = 0.5;
 
     private Limelight3A limelight;
     private final ElapsedTime timer = new ElapsedTime();
@@ -25,6 +27,7 @@ public class limelightAim {
     public void init(HardwareMap hardwareMap) {
         limelight = hardwareMap.get(Limelight3A.class,"limelight");
         limelight.setPollRateHz(100);
+        limelight.pipelineSwitch(4);
         limelight.start();
     }
 
@@ -33,6 +36,19 @@ public class limelightAim {
         lastError = 0;
         hasPreviousError = false;
     }
+    boolean hasTarget = false;
+    public boolean targetLock(){
+        LLResult result = limelight.getLatestResult();
+
+        if(result != null && result.isValid()){
+            hasTarget = true;
+            return(hasTarget);
+        }else{
+            hasTarget = false;
+            return (hasTarget);
+        }
+    }
+
     public double getAimPower(){
         LLResult result = limelight.getLatestResult();
 
