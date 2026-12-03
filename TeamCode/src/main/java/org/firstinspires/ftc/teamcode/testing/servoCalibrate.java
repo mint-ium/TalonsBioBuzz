@@ -23,12 +23,16 @@ public class servoCalibrate extends OpMode {
     public void loop(){
         telemetry.addData("CurrentPos",currentPos);
 
+         servo.setPosition(currentPos);
         if(gamepad1.rightBumperWasPressed()){
-            currentPos +=5;
+            currentPos +=.2;
         }else if(gamepad1.leftBumperWasPressed()){
-            currentPos -=5;
+            currentPos -=.2;
         }else if(gamepad1.dpad_down){
             currentPos=0;
+        } else if (gamepad1.dpadUpWasPressed()) {
+            currentPos+=.001;
         }
+
     }
 }

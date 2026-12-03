@@ -31,8 +31,6 @@ public class shooterDrive {
 
         shooterMotor = hwMap.get(DcMotorEx.class, "shoot");
 
-        crServo = hwMap.get(CRServo.class, "backServo");
-
         shooterMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         shooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
@@ -41,9 +39,6 @@ public class shooterDrive {
         );
 
         shooterOn = false;
-
-        crServo.setPower(0);
-
     }
 
     public void driveShooter(
