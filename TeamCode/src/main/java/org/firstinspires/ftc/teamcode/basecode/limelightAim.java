@@ -24,10 +24,11 @@ public class limelightAim {
     double lastTime = 0;
     boolean hasPreviousError = false;
 
-    public void init(HardwareMap hardwareMap) {
+    public void init(HardwareMap hardwareMap,int mode) {
         limelight = hardwareMap.get(Limelight3A.class,"limelight");
         limelight.setPollRateHz(100);
-        limelight.pipelineSwitch(4);
+        //BLUE PIPELINE 4 ||  RED PIPELINE 5
+        limelight.pipelineSwitch(mode);
         limelight.start();
     }
 

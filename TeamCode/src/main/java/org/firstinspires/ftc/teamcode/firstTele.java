@@ -27,7 +27,7 @@ public class firstTele extends OpMode {
         intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         intake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        aim.init(hardwareMap);
+        aim.init(hardwareMap,4);
 
         //curve.init(hardwareMap);
         //curve.changeMode(false);
