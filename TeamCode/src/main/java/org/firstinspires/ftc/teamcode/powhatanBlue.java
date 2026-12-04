@@ -29,8 +29,8 @@ public class powhatanBlue extends OpMode {
 
         aim.init(hardwareMap,4);
 
-        //curve.init(hardwareMap);
-        //curve.changeMode(false);
+        curve.init(hardwareMap);
+        curve.changeMode(false);
 
         drive.init(hardwareMap);
 

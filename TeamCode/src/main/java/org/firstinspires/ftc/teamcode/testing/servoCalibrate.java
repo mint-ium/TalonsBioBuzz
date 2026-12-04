@@ -8,31 +8,33 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 public class servoCalibrate extends OpMode {
 
-    Servo servo;
+    Servo curve;
 
     double currentPos = 0;
 
     @Override
     public void init(){
-        servo = hardwareMap.get(Servo.class,"servo");
-        servo.setPosition(0);
+        curve = hardwareMap.get(Servo.class,"curve");
+        curve.setPosition(0);
 
     }
 
     @Override
     public void loop(){
+        double servooo = curve.getPosition();
         telemetry.addData("CurrentPos",currentPos);
+        telemetry.addData("getPos",servooo);
+        curve.setPosition(currentPos);
 
-         servo.setPosition(currentPos);
-        if(gamepad1.rightBumperWasPressed()){
-            currentPos +=.2;
-        }else if(gamepad1.leftBumperWasPressed()){
-            currentPos -=.2;
-        }else if(gamepad1.dpad_down){
-            currentPos=0;
-        } else if (gamepad1.dpadUpWasPressed()) {
-            currentPos+=.01;
-        }
+         if(gamepad1.aWasPressed()){
+             currentPos+=.1;
+         }else if(gamepad1.bWasPressed()){
+             currentPos+= .01;
+         }else if(gamepad1.yWasPressed()) {
+             currentPos -= .1;
+         }else if(gamepad1.xWasPressed()) {
+             currentPos -= .01;
+         }
 
     }
 }
